@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+    <title>Lista de usuarios - Django</title>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 offset-md-4">
+                <h1>Usuarios</h1>
+    <form method="POST" action="{% url 'create_user' %}" class="card card-body">
+        {% csrf_token %}
+        <label for="username" class="text-dark">Username</label>
+        <input type="text" name="username" placeholder="Username..." class="form-control mb-2">
+        <label for="email" class="text-dark">Email</label>
+        <input type="email" name="email" placeholder="Email..." class="form-control mb-2">
+        <label for="first_name" class="text-dark">Name</label>
+        <input type="text" name="first_name" placeholder="First_name..." class="form-control mb-2">
+        <label for="last_name" class="text-dark">Last Name</label>
+        <input type="text" name="last_name" placeholder="Last_name..." class="form-control mb-2">
+
+        <button type="submit" class="btn btn-success">Crear Usuario</button>
+    </form>
+
+     {% for user in users %}
+  <div class="card card-body mt-2 text-black">
+    <div class="d-flex align-items-center justify-content-between">
+      
+      <div>
+        Username: {{ user.username }} <br> 
+        Email: {{ user.email }} <br> 
+        Name: {{ user.first_name }} <br> 
+        Last Name: {{ user.last_name }}
+      </div>
+
+
+      <form method="POST" action="{% url 'delete_user' user.id %}" class="ms-3">
+        {% csrf_token %}
+        <button class="btn btn-danger">Delete</button>
+      </form>
+
+    </div>
+  </div>
+{% empty %}
+  <h1 class="display-4 text-center">No Users</h1>
+{% endfor %}
+
+
+            </div>
+    </div>
+</body>
+</html>
